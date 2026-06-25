@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Horizon Academy - School ERP Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="school-brand">
+                <!-- School Logo -->
+                <img src="assets/school_logo.png" alt="Apex Horizon Academy Logo" class="school-logo" id="school-logo-img">
+                <div class="school-info">
+                    <h1>Apex Horizon Academy</h1>
+                    <p>Building Tomorrow's Leaders Today</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="portal-badge">ERP MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu Bar -->
+    <nav class="menu-bar">
+        <div class="menu-container">
+            <button class="menu-item active" data-tab="admissions">
+                <!-- Admissions Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+                </svg>
+                Admissions
+            </button>
+            <button class="menu-item" data-tab="student-info">
+                <!-- Student Info Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766v-.109A12.318 12.318 0 018.625 18c1.642 0 3.193.322 4.614.908M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm6.375 1.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                </svg>
+                Student Information
+            </button>
+            <button class="menu-item" data-tab="fees">
+                <!-- Fee Management Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M5.25 7.5h13.5m-12 9h12m-12 .002a3 3 0 013-3h6a3 3 0 013 3v0a3 3 0 01-3 3h-6a3 3 0 01-3-3v0z" />
+                </svg>
+                Fee Management
+            </button>
+            <button class="menu-item" data-tab="academics">
+                <!-- Academics and Exam Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" />
+                </svg>
+                Academics and Examination
+            </button>
+            <button class="menu-item" data-tab="attendance">
+                <!-- Attendance Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
+                </svg>
+                Attendance
+            </button>
+            <button class="menu-item" data-tab="communication">
+                <!-- Communication Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.923C4.034 16.59 3 14.417 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                </svg>
+                Communication
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- Centered Motivational Quote -->
+        <section class="quote-section">
+            <div class="quote-decor left">“</div>
+            <p id="quote-text">Loading daily inspiration...</p>
+            <h4 id="quote-author">Loading...</h4>
+            <button class="quote-btn" id="next-quote-btn" title="Show Another Quote">
+                <!-- Refresh Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                Inspire Me
+            </button>
+            <div class="quote-decor right">”</div>
+        </section>
+
+        <!-- ERP Interactive Tab Contents -->
+        <section class="erp-container">
+
+            <!-- 1. Admissions Tab -->
+            <div id="tab-admissions" class="erp-tab-content active">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" /></svg>
+                        Admissions Portal
+                    </h2>
+                    <p>Register new student enrollment applications for the upcoming 2026-2027 academic session.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card-simple">
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Application Form</h3>
+                        <form id="admission-form">
+                            <div class="form-group">
+                                <label for="adm-student-name">Student Full Name</label>
+                                <input type="text" id="adm-student-name" class="form-control" placeholder="e.g. Johnathan Smith" required>
+                            </div>
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                                <div class="form-group">
+                                    <label for="adm-dob">Date of Birth</label>
+                                    <input type="date" id="adm-dob" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adm-grade">Target Grade / Class</label>
+                                    <select id="adm-grade" class="form-control" required>
+                                        <option value="" disabled selected>Select Grade</option>
+                                        <option value="Kindergarten">Kindergarten</option>
+                                        <option value="Grade 1">Grade 1</option>
+                                        <option value="Grade 5">Grade 5</option>
+                                        <option value="Grade 9">Grade 9</option>
+                                        <option value="Grade 10">Grade 10</option>
+                                        <option value="Grade 11">Grade 11</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="adm-parent">Parent / Guardian Name</label>
+                                <input type="text" id="adm-parent" class="form-control" placeholder="e.g. Robert Smith" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adm-contact">Contact Phone Number</label>
+                                <input type="tel" id="adm-contact" class="form-control" placeholder="e.g. +1 (555) 019-2834" required>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
+                                Submit Enrollment Application
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 1rem; font-family: 'Outfit', sans-serif; color: var(--secondary);">Admission Requirements</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">Please review the enrollment guidelines before submitting your student record. Following submission, a counselor will arrange a cognitive assessment slot.</p>
+                        
+                        <div class="card-simple" style="background: rgba(79, 70, 229, 0.03); border-color: rgba(79, 70, 229, 0.1); margin-bottom: 1rem;">
+                            <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem; font-weight: 700;">Required Credentials Checklist</h4>
+                            <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li>Certified copy of Birth Certificate.</li>
+                                <li>Official transcripts or progress cards from previous school.</li>
+                                <li>National identification certificates of parent and student.</li>
+                                <li>Two recent passport-sized color photographs.</li>
+                            </ul>
+                        </div>
+                        <div class="card-simple" style="background: rgba(245, 158, 11, 0.03); border-color: rgba(245, 158, 11, 0.1);">
+                            <h4 style="font-size: 0.95rem; color: var(--accent); margin-bottom: 0.5rem; font-weight: 700;">Upcoming Deadlines</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">Early enrollment actions close by <strong>July 15, 2026</strong>. Late requests will be subjected to remaining seat availability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Student Information Tab -->
+            <div id="tab-student-info" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766v-.109A12.318 12.318 0 018.625 18c1.642 0 3.193.322 4.614.908M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm6.375 1.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+                        Student Directory & Records
+                    </h2>
+                    <p>View registered student catalog profiles, parent contacts, and current classroom assignments.</p>
+                </div>
+                <div style="margin-bottom: 1.5rem; display: flex; gap: 1rem;">
+                    <input type="text" class="form-control" style="max-width: 400px;" placeholder="Search student by name, grade, or roll number...">
+                    <button class="btn-primary" style="padding: 0 1.5rem;">Filter Class</button>
+                </div>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Roll ID</th>
+                                <th>Student Name</th>
+                                <th>Grade Section</th>
+                                <th>Parent / Guardian</th>
+                                <th>Contact Number</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>#10402</strong></td>
+                                <td>Alexander Pierce</td>
+                                <td>Grade 10-A</td>
+                                <td>Margaret Pierce</td>
+                                <td>+1 (555) 014-9844</td>
+                                <td><span class="status paid">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#10405</strong></td>
+                                <td>Jane D. Watson</td>
+                                <td>Grade 10-A</td>
+                                <td>Dr. John Watson</td>
+                                <td>+1 (555) 012-3211</td>
+                                <td><span class="status paid">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#10411</strong></td>
+                                <td>Marcus Aurelius</td>
+                                <td>Grade 11-B</td>
+                                <td>Antoninus Pius</td>
+                                <td>+1 (555) 018-7734</td>
+                                <td><span class="status paid">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#10424</strong></td>
+                                <td>Sophia L. Ross</td>
+                                <td>Grade 9-C</td>
+                                <td>William Ross</td>
+                                <td>+1 (555) 011-8899</td>
+                                <td><span class="status paid">Active</span></td>
+                            </tr>
+                            <tr>
+                                <td><strong>#10432</strong></td>
+                                <td>David Beckham Jr.</td>
+                                <td>Grade 10-B</td>
+                                <td>David Beckham Sr.</td>
+                                <td>+1 (555) 019-9080</td>
+                                <td><span class="status pending">Suspended</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. Fee Management Tab -->
+            <div id="tab-fees" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M5.25 7.5h13.5m-12 9h12m-12 .002a3 3 0 013-3h6a3 3 0 013 3v0a3 3 0 01-3 3h-6a3 3 0 01-3-3v0z" /></svg>
+                        Fee Ledger & Payments
+                    </h2>
+                    <p>Track student accounts balances, review structured schedules, and settle terms fees safely.</p>
+                </div>
+                <div class="grid-3" style="margin-bottom: 2.5rem;">
+                    <div class="card-simple" style="border-left: 4px solid var(--primary);">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Annual Fees</span>
+                        <h3 style="font-size: 1.85rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem;">$6,500.00</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">For Academic Year 2025-26</p>
+                    </div>
+                    <div class="card-simple" style="border-left: 4px solid var(--success);">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Paid Amount</span>
+                        <h3 style="font-size: 1.85rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem; color: var(--success);">$4,500.00</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">70% Term installment cleared</p>
+                    </div>
+                    <div class="card-simple" style="border-left: 4px solid var(--accent);">
+                        <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pending Balance</span>
+                        <h3 style="font-size: 1.85rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem; color: var(--accent);">$2,000.00</h3>
+                        <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Due date: October 31, 2026</p>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Payment Ledger</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Term Item</th>
+                                        <th>Amount</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Term 1 Admission Fee</td>
+                                        <td><strong>$2,500.00</strong></td>
+                                        <td><span class="status paid">Cleared</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Term 2 Academic Fee</td>
+                                        <td><strong>$2,000.00</strong></td>
+                                        <td><span class="status paid">Cleared</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Term 3 Athletics & Labs</td>
+                                        <td><strong>$2,000.00</strong></td>
+                                        <td><span class="status pending">Unpaid</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-simple" style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+                        <h3 style="font-family: 'Outfit', sans-serif;">Secure Terminal Invoice</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.95rem;">Clear Term 3 dues online using our digital gateway to avoid late processing penalties.</p>
+                        
+                        <div style="background: var(--background); padding: 1rem; border-radius: var(--radius-md); border: 1.5px dashed var(--border);">
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <span>Outstanding Dues:</span>
+                                <strong>$2,000.00</strong>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.5rem;">
+                                <span>Gateway Surcharge:</span>
+                                <span style="color: var(--text-muted);">Free ($0.00)</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; font-size: 1rem; font-weight: 700; border-top: 1px solid var(--border); padding-top: 0.5rem; color: var(--secondary);">
+                                <span>Net Payable Amount:</span>
+                                <span>$2,000.00</span>
+                            </div>
+                        </div>
+                        <button type="button" class="btn-primary" id="pay-fees-btn">
+                            Proceed to Payment Page
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Academics and Examination Tab -->
+            <div id="tab-academics" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" /></svg>
+                        Academics & Examination
+                    </h2>
+                    <p>Review curricula syllabus progress, timetables, and report cards certificates scores.</p>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Midterm Examination Results</h3>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Subject Name</th>
+                                        <th>Max Marks</th>
+                                        <th>Marks Obtained</th>
+                                        <th>Grade</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Advanced Mathematics</td>
+                                        <td>100</td>
+                                        <td><strong>94</strong></td>
+                                        <td><span style="color: var(--success); font-weight: 700;">A+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Quantum Physics Intro</td>
+                                        <td>100</td>
+                                        <td><strong>88</strong></td>
+                                        <td><span style="color: var(--primary); font-weight: 700;">A</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Organic Chemistry</td>
+                                        <td>100</td>
+                                        <td><strong>82</strong></td>
+                                        <td><span style="color: var(--primary); font-weight: 700;">B+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Computer Programming (JS)</td>
+                                        <td>100</td>
+                                        <td><strong>98</strong></td>
+                                        <td><span style="color: var(--success); font-weight: 700;">A+</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Creative Writing English</td>
+                                        <td>100</td>
+                                        <td><strong>91</strong></td>
+                                        <td><span style="color: var(--success); font-weight: 700;">A+</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Today's Lectures Schedule</h3>
+                        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                            <div class="card-simple" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem;">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">Advanced Calculus</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">08:30 AM - 09:30 AM | Mrs. Sarah Jenkins</p>
+                                </div>
+                                <span style="font-size: 0.8rem; background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 700;">Room 402</span>
+                            </div>
+                            <div class="card-simple" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem;">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">Experimental Physics Lab</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">09:45 AM - 11:15 AM | Dr. Albert Ross</p>
+                                </div>
+                                <span style="font-size: 0.8rem; background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 700;">Lab B</span>
+                            </div>
+                            <div class="card-simple" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem;">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">World History & Geopolitics</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">11:30 AM - 12:30 PM | Prof. Dave Carter</p>
+                                </div>
+                                <span style="font-size: 0.8rem; background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 700;">Room 101</span>
+                            </div>
+                            <div class="card-simple" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.5rem;">
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">Creative Composition & Poetry</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary);">01:30 PM - 02:30 PM | Miss Emma Watson</p>
+                                </div>
+                                <span style="font-size: 0.8rem; background: var(--primary-light); color: var(--primary); padding: 0.25rem 0.5rem; border-radius: 4px; font-weight: 700;">Room 304</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Attendance Tab -->
+            <div id="tab-attendance" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" /></svg>
+                        Attendance Register
+                    </h2>
+                    <p>Track class presence histories, late occurrences, and request upcoming sick leaves.</p>
+                </div>
+                <div class="grid-2">
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <h3 style="font-family: 'Outfit', sans-serif;">Attendance Overview</h3>
+                        <div class="card-simple" style="display: flex; align-items: center; gap: 2rem;">
+                            <!-- Radial Attendance Score -->
+                            <div style="position: relative; width: 100px; height: 100px; border-radius: 50%; background: conic-gradient(var(--primary) 94%, var(--border) 0); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                <div style="position: absolute; width: 84px; height: 84px; border-radius: 50%; background: var(--surface); display: flex; flex-content: center; align-items: center; justify-content: center; flex-direction: column;">
+                                    <span style="font-size: 1.35rem; font-weight: 800; color: var(--secondary);">94%</span>
+                                    <span style="font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700;">Year Average</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 style="font-size: 1.1rem; font-weight: 700; margin-bottom: 0.25rem;">Exemplary Presence</h4>
+                                <p style="color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5;">Your current attendance record satisfies the minimum 85% requirement needed to qualify for finals examinations.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Calculus</th>
+                                        <th>Physics</th>
+                                        <th>History</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>June 22, 2026</td>
+                                        <td>Present</td>
+                                        <td>Present</td>
+                                        <td>Present</td>
+                                        <td><span class="status present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>June 21, 2026</td>
+                                        <td>Present</td>
+                                        <td>Late</td>
+                                        <td>Present</td>
+                                        <td><span class="status present">Present</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>June 20, 2026</td>
+                                        <td>Absent</td>
+                                        <td>Absent</td>
+                                        <td>Absent</td>
+                                        <td><span class="status absent">Absent</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>June 19, 2026</td>
+                                        <td>Present</td>
+                                        <td>Present</td>
+                                        <td>Present</td>
+                                        <td><span class="status present">Present</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="card-simple">
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Submit Leave Request</h3>
+                        <form id="leave-form">
+                            <div class="form-group">
+                                <label for="leave-type">Leave Category</label>
+                                <select id="leave-type" class="form-control" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="Medical Sick Leave">Medical Sick Leave</option>
+                                    <option value="Family Occasion Leave">Family Occasion Leave</option>
+                                    <option value="Official Representation Leave">Official Representation Leave</option>
+                                </select>
+                            </div>
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                                <div class="form-group">
+                                    <label for="leave-start">Start Date</label>
+                                    <input type="date" id="leave-start" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="leave-end">End Date</label>
+                                    <input type="date" id="leave-end" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="leave-desc">Detailed Reason</label>
+                                <textarea id="leave-desc" class="form-control" rows="4" placeholder="Brief explanation of your requested absence..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                                Submit Request Form
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Communication Tab -->
+            <div id="tab-communication" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.923C4.034 16.59 3 14.417 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
+                        Teacher & Admin Communication
+                    </h2>
+                    <p>Read announcements circulars and directly communicate with your assigned class counselor.</p>
+                </div>
+                <div class="grid-2">
+                    <div>
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Announcements Notice Board</h3>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="card-simple" style="border-top: 3px solid var(--accent);">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.75rem; background: rgba(245,158,11,0.1); color: var(--accent); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">URGENT</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">June 22, 2026</span>
+                                </div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">Annual Sports Meet Postponement Notice</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Due to anticipated inclement weather, the Annual Athletics Meet scheduled for June 25th has been moved to July 3rd.</p>
+                            </div>
+                            <div class="card-simple" style="border-top: 3px solid var(--primary);">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                    <span style="font-size: 0.75rem; background: rgba(79,70,229,0.1); color: var(--primary); padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">CIRCULAR</span>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">June 18, 2026</span>
+                                </div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">Parent-Teacher Conferences (PTC) Slots Open</h4>
+                                <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">Booking portals are now active for parent-teacher progress evaluations. Schedule your slots under the portal profiles.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-simple" style="display: flex; flex-direction: column; height: 420px;">
+                        <h3 style="margin-bottom: 1rem; font-family: 'Outfit', sans-serif;">Class Teacher Messaging</h3>
+                        <!-- Chat Box messages -->
+                        <div id="chat-messages" style="flex: 1; overflow-y: auto; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid var(--border); border-radius: var(--radius-md); background: #fafafa;">
+                            <div style="display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 1rem;">
+                                <div style="background: var(--surface); border: 1px solid var(--border); color: var(--text-primary); padding: 0.65rem 1rem; border-radius: var(--radius-md) var(--radius-md) var(--radius-md) 0; font-size: 0.9rem; max-width: 80%;">
+                                    Hello! Let me know if you have any questions regarding the Calculus homework assignments due this Wednesday.
+                                </div>
+                                <span style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.25rem;">Mrs. Sarah Jenkins (Class Teacher) - 09:12 AM</span>
+                            </div>
+                        </div>
+                        <form id="chat-form" style="display: flex; gap: 0.5rem;">
+                            <input type="text" id="chat-input" class="form-control" placeholder="Type a message to your teacher..." required autocomplete="off">
+                            <button type="submit" class="btn-primary" style="padding: 0 1.25rem;">
+                                <!-- Send icon -->
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 16px; height: 16px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Spacer -->
+        <div style="height: 1.5rem;"></div>
+
+        <!-- Float Containers section (Achievements, Facilities, Preference) -->
+        <section class="features-section">
+            
+            <!-- Card 1: Achievements -->
+            <div class="float-card" onclick="selectFeatureCard('achievements')">
+                <div class="card-icon">
+                    <!-- Trophy Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a3 3 0 00-3-3H7a3 3 0 00-3 3v.5m14 0V5a3 3 0 00-3-3h-2a3 3 0 00-3 3v.5m4 9.5a4 4 0 11-8 0v-3h8v3z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Achievements</h3>
+                    <p>Celebrating a legacy of academic excellence, national trophies, and athletic triumphs year after year.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        National Science Bowl Winners
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        98% Ivy League Enrollments
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Facilities -->
+            <div class="float-card" onclick="selectFeatureCard('facilities')">
+                <div class="card-icon">
+                    <!-- Library Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Facilities</h3>
+                    <p>Modern campus infrastructure custom designed to cultivate intellectual curiosity and physical fitness.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Smart Multimedia Classrooms
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Advanced Robotic & Science Labs
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Preference -->
+            <div class="float-card" onclick="selectFeatureCard('preferences')">
+                <div class="card-icon">
+                    <!-- Preferences/Gear Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Preference</h3>
+                    <p>Providing custom elective pathways and athletic programs adjusted to fit unique student potentials.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Flexible Elective Selection
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        25+ Extracurricular Clubs
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Contact Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-logo-row">
+                    <img src="assets/school_logo.png" alt="Apex Horizon Academy" class="footer-logo">
+                    <h2>Apex Horizon Academy</h2>
+                </div>
+                <p>A premier global educational institute dedicated to scholastic rigor, character development, and experiential learning processes. Operating since 1998.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Portal Links</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'admissions\']').click()">Enrollment Registration</a></li>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'fees\']').click()">Pay Outstanding Invoices</a></li>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'academics\']').click()">Examination Timetables</a></li>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'attendance\']').click()">Register Leave Forms</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>School Contact Center</h4>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Click any channel below to open your phone's dialer and log a direct call:</p>
+                <div class="contact-channels">
+                    
+                    <!-- WhatsApp Call Direct Link (tel:) -->
+                    <a href="tel:+15559876543" class="contact-btn whatsapp" id="whatsapp-call-link">
+                        <div class="contact-icon">
+                            <!-- Phone/Call icon in green for WhatsApp call link -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.14-4.118-6.944-6.94l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <span class="contact-label">WhatsApp Helpline</span>
+                            <span class="contact-number">+1 (555) 987-6543</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Telephone Call Direct Link (tel:) -->
+                    <a href="tel:+15551234567" class="contact-btn telephone" id="telephone-call-link">
+                        <div class="contact-icon">
+                            <!-- Landline Telephone/Call Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.14-4.118-6.944-6.94l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <span class="contact-label">Office Telephone</span>
+                            <span class="contact-number">+1 (555) 123-4567</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>&copy; 2026 Apex Horizon Academy. All Rights Reserved.</span>
+            <span>Accredited Secondary Educational Board</span>
+        </div>
+    </footer>
+
+    <!-- Custom Success/Information Notification Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-icon">
+                <!-- Checkmark Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+            </div>
+            <h3 id="modal-title">Success Announcement</h3>
+            <p id="modal-body">Your form submission has been processed successfully by the ERP database system.</p>
+            <button class="btn-primary" id="modal-close-btn" style="margin-top: 1rem; width: 100px;">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="app.js"></script>
+</body>
+</html>

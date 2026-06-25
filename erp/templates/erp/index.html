@@ -1,0 +1,1206 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Horizon Academy - School ERP Portal</title>
+    <link rel="stylesheet" href="{% static 'erp/styles.css' %}">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="school-brand">
+                <!-- School Logo -->
+                <img src="{% static 'erp/school_logo.png' %}" alt="Apex Horizon Academy Logo" class="school-logo" id="school-logo-img">
+                <div class="school-info">
+                    <h1>Apex Horizon Academy</h1>
+                    <p>Building Tomorrow's Leaders Today</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="portal-badge">ERP MANAGEMENT SYSTEM</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Menu Bar -->
+    <nav class="menu-bar">
+        <div class="menu-container">
+            <button class="menu-item active" data-tab="admissions">
+                <!-- Admissions Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" />
+                </svg>
+                Admissions
+            </button>
+            <button class="menu-item" data-tab="student-info">
+                <!-- Student Info Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766v-.109A12.318 12.318 0 018.625 18c1.642 0 3.193.322 4.614.908M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm6.375 1.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+                </svg>
+                Student Information
+            </button>
+            <button class="menu-item" data-tab="fees">
+                <!-- Fee Management Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M5.25 7.5h13.5m-12 9h12m-12 .002a3 3 0 013-3h6a3 3 0 013 3v0a3 3 0 01-3 3h-6a3 3 0 01-3-3v0z" />
+                </svg>
+                Fee Management
+            </button>
+            <button class="menu-item" data-tab="academics">
+                <!-- Academics and Exam Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" />
+                </svg>
+                Academics and Examination
+            </button>
+            <button class="menu-item" data-tab="attendance">
+                <!-- Attendance Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" />
+                </svg>
+                Attendance
+            </button>
+            <button class="menu-item" data-tab="communication">
+                <!-- Communication Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.923C4.034 16.59 3 14.417 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+                </svg>
+                Communication
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <main>
+
+        <!-- Centered Motivational Quote -->
+        <section class="quote-section">
+            <div class="quote-decor left">“</div>
+            <p id="quote-text">Loading daily inspiration...</p>
+            <h4 id="quote-author">Loading...</h4>
+            <button class="quote-btn" id="next-quote-btn" title="Show Another Quote">
+                <!-- Refresh Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+                </svg>
+                Inspire Me
+            </button>
+            <div class="quote-decor right">”</div>
+        </section>
+
+        <!-- ERP Interactive Tab Contents -->
+        <section class="erp-container">
+
+            <!-- Global Navigation controls (Back & Home) -->
+            <div class="global-nav-bar" style="display: flex; gap: 0.75rem; margin-bottom: 2rem; border-bottom: 1.5px solid var(--border); padding-bottom: 1rem; align-items: center;">
+                <button id="global-btn-back" class="btn-primary" style="display: flex; background: var(--text-secondary); border: none; padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: var(--radius-sm); cursor: pointer; align-items: center; gap: 0.35rem; transition: var(--transition);">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 14px; height: 14px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l6.75-6.75M4.5 12l6.75 6.75" />
+                    </svg>
+                    Back
+                </button>
+                <button id="global-btn-home" class="btn-primary" style="background: var(--primary); border: none; padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: var(--radius-sm); cursor: pointer; display: flex; align-items: center; gap: 0.35rem; transition: var(--transition);">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 14px; height: 14px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                    </svg>
+                    Home
+                </button>
+                <span id="global-nav-status" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600; margin-left: auto; text-transform: uppercase; letter-spacing: 0.05em;">Current Page: Admissions</span>
+            </div>
+
+            <!-- 1. Admissions Tab -->
+            <div id="tab-admissions" class="erp-tab-content active">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 0110.374 21c-2.331 0-4.512-.645-6.374-1.766z" /></svg>
+                        Admissions Portal
+                    </h2>
+                    <p>Register new student enrollment applications for the upcoming 2026-2027 academic session.</p>
+                </div>
+                <div class="grid-2">
+                    <div class="card-simple">
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Application Form</h3>
+                        <form id="admission-form">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="adm-student-name">Student Full Name</label>
+                                <input type="text" id="adm-student-name" class="form-control" placeholder="e.g. Johnathan Smith" required>
+                            </div>
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                                <div class="form-group">
+                                    <label for="adm-dob">Date of Birth</label>
+                                    <input type="date" id="adm-dob" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adm-grade">Target Grade / Class</label>
+                                    <select id="adm-grade" class="form-control" required>
+                                        <option value="" disabled selected>Select Grade</option>
+                                        <option value="6th Standard">6th Standard</option>
+                                        <option value="7th Standard">7th Standard</option>
+                                        <option value="8th Standard">8th Standard</option>
+                                        <option value="9th Standard">9th Standard</option>
+                                        <option value="10th Standard">10th Standard</option>
+                                        <option value="11th Standard">11th Standard</option>
+                                        <option value="12th Standard">12th Standard</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="adm-parent">Parent / Guardian Name</label>
+                                <input type="text" id="adm-parent" class="form-control" placeholder="e.g. Robert Smith" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="adm-contact">Contact Phone Number</label>
+                                <input type="tel" id="adm-contact" class="form-control" value="+91 " placeholder="+91 XXXXX XXXXX" pattern="^\+91\s\d{10}$|^\+91\d{10}$" title="Please enter a valid Indian mobile number starting with +91 followed by 10 digits" required>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 1rem;">
+                                Submit Enrollment Application
+                            </button>
+                        </form>
+                    </div>
+                    <div>
+                        <h3 style="margin-bottom: 1rem; font-family: 'Outfit', sans-serif; color: var(--secondary);">Admission Requirements</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">Please review the enrollment guidelines before submitting your student record. Following submission, a counselor will arrange a cognitive assessment slot.</p>
+                        
+                        <div class="card-simple" style="background: rgba(79, 70, 229, 0.03); border-color: rgba(79, 70, 229, 0.1); margin-bottom: 1rem;">
+                            <h4 style="font-size: 0.95rem; color: var(--primary); margin-bottom: 0.5rem; font-weight: 700;">Required Credentials Checklist</h4>
+                            <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 0.5rem;">
+                                <li>Certified copy of Birth Certificate.</li>
+                                <li>Official transcripts or progress cards from previous school.</li>
+                                <li>National identification certificates of parent and student.</li>
+                                <li>Two recent passport-sized color photographs.</li>
+                            </ul>
+                        </div>
+                        <div class="card-simple" style="background: rgba(245, 158, 11, 0.03); border-color: rgba(245, 158, 11, 0.1);">
+                            <h4 style="font-size: 0.95rem; color: var(--accent); margin-bottom: 0.5rem; font-weight: 700;">Upcoming Deadlines</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-secondary);">Early enrollment actions close by <strong>July 15, 2026</strong>. Late requests will be subjected to remaining seat availability.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Student Information Tab -->
+            <div id="tab-student-info" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766v-.109A12.318 12.318 0 018.625 18c1.642 0 3.193.322 4.614.908M15 10.5a3 3 0 11-6 0 3 3 0 016 0zm6.375 1.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" /></svg>
+                        Student Directory & Records
+                    </h2>
+                    <p>View registered student catalog profiles, parent contacts, and current classroom assignments from SQL database.</p>
+                </div>
+                <!-- 1. Student Directory View -->
+                <div id="student-directory-view">
+                    <div style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="student-search-input" class="form-control" style="max-width: 450px;" placeholder="Search student by name, grade, or roll number...">
+                            <button class="btn-primary" id="student-search-btn" style="padding: 0 1.5rem;">Search DB</button>
+                        </div>
+                        <span style="font-size: 0.8rem; color: var(--text-muted);">
+                            Examples: Search <strong>"A. Pierce"</strong>, <strong>"Watson"</strong>, <strong>"10411"</strong>, or <strong>"Grade 10"</strong>.
+                        </span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Roll ID</th>
+                                    <th>Student Name</th>
+                                    <th>Grade Section</th>
+                                    <th>Parent / Guardian</th>
+                                    <th>Parent Contact</th>
+                                    <th>Fee Status</th>
+                                    <th style="text-align: center;">Academic Performance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-search-results">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 2.5rem;">
+                                        Enter student details in the search bar above to query SQL records.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2. Student Report Card Split Page (Hidden Initially) -->
+                <div id="student-report-card-view" style="display: none; animation: fadeInQuote 0.4s ease-out;">
+                    <button class="btn-primary" id="btn-back-to-directory" style="background: var(--secondary); margin-bottom: 1.5rem; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <!-- Back arrow -->
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 14px; height: 14px;">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12h-15m0 0l6.75-6.75M4.5 12l6.75 6.75" />
+                        </svg>
+                        Back to Student Directory
+                    </button>
+                    
+                    <div style="background: var(--primary-light); padding: 1.5rem; border-radius: var(--radius-md); border: 1px solid rgba(79, 70, 229, 0.15); margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em;">Student Academic Record</span>
+                            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.6rem; color: var(--secondary); margin-top: 0.25rem;">
+                                <span id="report-student-name">Alexander Pierce</span> (Roll ID: <span id="report-student-roll">10402</span>)
+                            </h3>
+                        </div>
+                        <span id="report-student-grade-badge" style="font-size: 0.9rem; background: var(--primary); color: white; padding: 0.5rem 1rem; border-radius: var(--radius-sm); font-weight: 700;">Grade 10-A</span>
+                    </div>
+
+                    <!-- Split layout -->
+                    <div class="grid-2" style="grid-template-columns: 1fr 2fr; gap: 2rem; align-items: flex-start;">
+                        
+                        <!-- Left Panel: 6 Term Containers -->
+                        <div style="display: flex; flex-direction: column;">
+                            <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 1rem; color: var(--secondary); font-weight: 700;">Academic Terms</h4>
+                            
+                            <button class="report-term-btn active" data-term="1st Mid Term Report">
+                                <span>1st Mid Term Report</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <button class="report-term-btn" data-term="Quarterly Examination Report">
+                                <span>Quarterly Examination Report</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <button class="report-term-btn" data-term="2nd Mid Term Report">
+                                <span>2nd Mid Term Report</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <button class="report-term-btn" data-term="Half Yearly Examination Report">
+                                <span>Half Yearly Exam Report</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <button class="report-term-btn" data-term="3rd Mid Term Report">
+                                <span>3rd Mid Term Report</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                            <button class="report-term-btn" data-term="Annual Exam Report">
+                                <span>Annual Exam Report</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Right Panel: Uploaded Report Display -->
+                        <div>
+                            <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.1rem; margin-bottom: 1rem; color: var(--secondary); font-weight: 700;">Report Card Details</h4>
+                            
+                            <div class="report-display-pane" id="report-card-display-pane">
+                                <!-- Loaded dynamically via AJAX -->
+                                <div style="text-align: center; padding: 3rem 1rem; color: var(--text-secondary);">
+                                    Please select an academic term on the left.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Fee Management Tab -->
+            <div id="tab-fees" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5h16.5M5.25 7.5h13.5m-12 9h12m-12 .002a3 3 0 013-3h6a3 3 0 013 3v0a3 3 0 01-3 3h-6a3 3 0 01-3-3v0z" /></svg>
+                        Fee Ledger & Payments
+                    </h2>
+                    <p>Track student accounts balances, search payment ledgers, and view outstanding dues from SQL database.</p>
+                </div>
+
+                <!-- Student Fee Search Bar -->
+                <div style="margin-bottom: 2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div style="display: flex; gap: 1rem;">
+                        <input type="text" id="fee-search-input" class="form-control" style="max-width: 450px;" placeholder="Search student by name, grade, or roll number to view ledger...">
+                        <button class="btn-primary" id="fee-search-btn" style="padding: 0 1.5rem;">Search Ledger</button>
+                    </div>
+                    <span style="font-size: 0.8rem; color: var(--text-muted);">
+                        Examples: Search <strong>"D. Beckham"</strong>, <strong>"Pierce"</strong>, or <strong>"10411"</strong>.
+                    </span>
+                </div>
+
+                <!-- Selection Container for multiple search matches -->
+                <div id="fee-selection-box" style="display: none; background: var(--background); border: 1px solid var(--border); padding: 1.5rem; border-radius: var(--radius-md); margin-bottom: 2rem;">
+                    <h4 style="font-family: 'Outfit', sans-serif; font-size: 1rem; margin-bottom: 1rem; color: var(--secondary); font-weight: 700;">Multiple matches found. Select a student:</h4>
+                    <div id="fee-selection-options" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <!-- Injected via JS -->
+                    </div>
+                </div>
+
+                <!-- Initial Search Placeholder -->
+                <div id="fee-search-placeholder" class="card-simple" style="text-align: center; padding: 4rem 2rem; color: var(--text-muted);">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 48px; height: 48px; color: var(--text-muted); margin-bottom: 1rem; opacity: 0.7; display: block; margin-left: auto; margin-right: auto;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.637 10.637z" />
+                    </svg>
+                    <p style="font-size: 0.95rem; font-weight: 500;">Please search for a student above to access their fee ledger and statement details.</p>
+                </div>
+
+                <!-- Dynamic Fee Details Container (Hidden initially) -->
+                <div id="fee-details-container" style="display: none; animation: fadeInQuote 0.4s ease-out;">
+                    
+                    <div style="background: var(--primary-light); padding: 1.25rem 1.5rem; border-radius: var(--radius-md); border: 1px solid rgba(79, 70, 229, 0.15); margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em;">Student Ledger Account</span>
+                            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.4rem; color: var(--secondary); margin-top: 0.15rem;">
+                                <span id="fee-student-name">Alexander Pierce</span> (Roll ID: <span id="fee-student-roll">10402</span>)
+                            </h3>
+                        </div>
+                        <span id="fee-student-grade-badge" style="font-size: 0.85rem; background: var(--primary); color: white; padding: 0.4rem 0.85rem; border-radius: var(--radius-sm); font-weight: 700;">Grade 10-A</span>
+                    </div>
+
+                    <!-- Individual aggregates -->
+                    <div class="grid-3" style="margin-bottom: 2.5rem;">
+                        <div class="card-simple" style="border-left: 4px solid var(--primary);">
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Total Annual Fees</span>
+                            <h3 style="font-size: 1.85rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem;" id="fee-student-total">₹3,500.00</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">For Academic Year 2025-26</p>
+                        </div>
+                        <div class="card-simple" style="border-left: 4px solid var(--success);">
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Paid Amount</span>
+                            <h3 style="font-size: 1.85rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem; color: var(--success);" id="fee-student-paid">₹3,500.00</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Term installments cleared</p>
+                        </div>
+                        <div class="card-simple" style="border-left: 4px solid var(--accent);">
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Pending Balance</span>
+                            <h3 style="font-size: 1.85rem; font-family: 'Outfit', sans-serif; margin-top: 0.25rem; color: var(--accent);" id="fee-student-pending">₹0.00</h3>
+                            <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 0.25rem;">Calculated in Real-Time</p>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div>
+                            <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif; color: var(--secondary);">Payment Ledger</h3>
+                            <div class="table-wrapper">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Term Item</th>
+                                            <th>Amount</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="fee-ledger-results">
+                                        <!-- Injected dynamically via JS -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="card-simple" style="display: flex; flex-direction: column; justify-content: center; gap: 1rem;">
+                            <h3 style="font-family: 'Outfit', sans-serif; color: var(--secondary);">Outstanding Balance Statement</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem;">Review outstanding school dues below. Outstanding balances can only be viewed in this panel.</p>
+                            
+                            <div style="background: var(--background); padding: 1.25rem; border-radius: var(--radius-md); border: 1.5px dashed var(--border);">
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.65rem;">
+                                    <span>Outstanding Dues:</span>
+                                    <strong id="fee-summary-outstanding">₹0.00</strong>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.65rem;">
+                                    <span>Gateway Surcharge:</span>
+                                    <span style="color: var(--text-muted);">Free (₹0.00)</span>
+                                </div>
+                                <div style="display: flex; justify-content: space-between; font-weight: 700; border-top: 1px solid var(--border); padding-top: 0.65rem; color: var(--secondary); font-size: 0.95rem;">
+                                    <span>Net Payable Amount: &nbsp; &nbsp; <span style="font-weight: normal; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">these can only be viewed</span></span>
+                                    <span id="fee-summary-net">₹0.00</span>
+                                </div>
+                            </div>
+                            
+                            <p style="color: var(--text-muted); font-size: 0.8rem; font-style: italic; margin-top: 0.5rem; text-align: center; line-height: 1.4;">
+                                Note: Balance statement and outstanding dues can only be viewed here. Online payment gateway is currently offline.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Academics and Examination Tab -->
+            <div id="tab-academics" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" /></svg>
+                        Academics & Examination
+                    </h2>
+                    <p>Review curricula syllabus progress, exam results, and academic report cards from SQLite database.</p>
+                </div>
+
+
+                <!-- Syllabus & Weekly Timetable Planner Directory -->
+                <div class="card-simple" style="margin-top: 2rem; border-top: 4px solid var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 1rem;">
+                        <div>
+                            <h3 style="font-family: 'Outfit', sans-serif; color: var(--secondary); font-size: 1.25rem;">Academic Syllabus & Timetable Directory</h3>
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.15rem;">Select a class standard and stream to view the curriculum subjects and weekly class timetables.</p>
+                        </div>
+                        <!-- View Toggle: Syllabus vs Timetable -->
+                        <div style="display: flex; background: var(--background); padding: 0.25rem; border-radius: var(--radius-sm); border: 1px solid var(--border);">
+                            <button id="academic-toggle-syllabus" class="btn-primary active" style="background: var(--primary); padding: 0.4rem 1rem; font-size: 0.8rem; border-radius: var(--radius-sm); border: none; cursor: pointer; color: white; transition: var(--transition);">Syllabus Outline</button>
+                            <button id="academic-toggle-timetable" class="btn-primary" style="background: transparent; padding: 0.4rem 1rem; font-size: 0.8rem; border-radius: var(--radius-sm); border: none; cursor: pointer; color: var(--text-secondary); transition: var(--transition);">Weekly Timetable</button>
+                        </div>
+                    </div>
+
+                    <!-- Filter Controls -->
+                    <div style="display: flex; flex-direction: column; gap: 1rem; margin-bottom: 2rem;">
+                        <!-- Grade Pills -->
+                        <div>
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Select Class / Standard:</span>
+                            <div id="academic-grade-pills" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <button class="academic-grade-pill active" data-grade="6">6th Std</button>
+                                <button class="academic-grade-pill" data-grade="7">7th Std</button>
+                                <button class="academic-grade-pill" data-grade="8">8th Std</button>
+                                <button class="academic-grade-pill" data-grade="9">9th Std</button>
+                                <button class="academic-grade-pill" data-grade="10">10th Std</button>
+                                <button class="academic-grade-pill" data-grade="11">11th Std</button>
+                                <button class="academic-grade-pill" data-grade="12">12th Std</button>
+                            </div>
+                        </div>
+
+                        <!-- Stream Selector Pills (Visible only for 11th and 12th) -->
+                        <div id="academic-stream-container" style="display: none; animation: fadeInQuote 0.3s ease-out;">
+                            <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 0.5rem; letter-spacing: 0.05em;">Select Academic Stream:</span>
+                            <div id="academic-stream-pills" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <button class="academic-stream-pill active" data-stream="science">Science Stream</button>
+                                <button class="academic-stream-pill" data-stream="pure_science">Pure Science</button>
+                                <button class="academic-stream-pill" data-stream="arts">Arts Stream</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Directory Output Display Panel -->
+                    <div id="academic-directory-display" style="animation: fadeInQuote 0.4s ease-out;">
+                        <!-- Dynamic Content Injected via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Attendance Tab -->
+            <div id="tab-attendance" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5m-9-6h.008v.008H12v-.008zM12 15h.008v.008H12V15zm0 2.25h.008v.008H12v-.008zM9.75 15h.008v.008H9.75V15zm0 2.25h.008v.008H9.75v-.008zM7.5 15h.008v.008H7.5V15zm0 2.25h.008v.008H7.5v-.008zm6.75-4.5h.008v.008h-.008v-.008zm0 2.25h.008v.008h-.008V15zm0 2.25h.008v.008h-.008v-.008zm2.25-4.5h.008v.008H16.5v-.008zm0 2.25h.008v.008H16.5V15z" /></svg>
+                        Faculty Details Maintenance & Leaves
+                    </h2>
+                    <p>Track faculty biometric check-ins, record lecture substitutions, and log upcoming leave requests.</p>
+                </div>
+                <div class="grid-2" style="grid-template-columns: 1.3fr 1fr; gap: 1.5rem; align-items: start;">
+                    
+                    <!-- Left Panel: Faculty Biometric Attendance Maintenance -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--border); padding-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                            <div>
+                                <h3 style="font-family: 'Outfit', sans-serif; color: var(--secondary); font-size: 1.25rem; margin-bottom: 0.15rem;">Faculty Attendance (Linked with Biometrics)</h3>
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin: 0;">Daily updates sync automatically at 09:00 AM every morning.</p>
+                            </div>
+                            <div style="display: flex; gap: 0.5rem;">
+                                <span class="badge-faculty" style="background: rgba(59, 130, 246, 0.1); color: var(--primary); border: 1px solid rgba(59, 130, 246, 0.2); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 4px;">
+                                    Daily Updates Active
+                                </span>
+                                <span class="badge-faculty" style="background: rgba(16, 185, 129, 0.1); color: var(--success); border: 1px solid rgba(16, 185, 129, 0.2); font-size: 0.75rem; font-weight: 700; padding: 0.25rem 0.55rem; border-radius: 4px;">
+                                    Biometric Active
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Summary metrics -->
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem;">
+                            <div class="card-simple" style="padding: 0.75rem 1rem; border-left: 4px solid var(--primary); text-align: center;">
+                                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: block;">Total Staff</span>
+                                <h4 style="font-size: 1.35rem; font-family: 'Outfit', sans-serif; margin-top: 0.15rem; font-weight: 800; color: var(--secondary);">12</h4>
+                            </div>
+                            <div class="card-simple" style="padding: 0.75rem 1rem; border-left: 4px solid var(--success); text-align: center;">
+                                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: block;">Present (Sync)</span>
+                                <h4 id="faculty-metric-present" style="font-size: 1.35rem; font-family: 'Outfit', sans-serif; margin-top: 0.15rem; color: var(--success); font-weight: 800;">11</h4>
+                            </div>
+                            <div class="card-simple" style="padding: 0.75rem 1rem; border-left: 4px solid var(--accent); text-align: center;">
+                                <span style="font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; display: block;">Substitutions</span>
+                                <h4 id="faculty-metric-sub" style="font-size: 1.35rem; font-family: 'Outfit', sans-serif; margin-top: 0.15rem; color: var(--accent); font-weight: 800;">1</h4>
+                            </div>
+                        </div>
+
+                        <!-- Table -->
+                        <div class="table-wrapper" style="overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md);">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                                <thead>
+                                    <tr style="background: var(--background);">
+                                        <th style="padding: 0.75rem 1rem; text-align: left;">Faculty Name</th>
+                                        <th style="padding: 0.75rem 1rem; text-align: left;">Subject / Dept</th>
+                                        <th style="padding: 0.75rem 1rem; text-align: left;">Biometric Log</th>
+                                        <th style="padding: 0.75rem 1rem; text-align: left; width: 180px;">Class Status</th>
+                                        <th style="padding: 0.75rem 1rem; text-align: left; width: 165px;">Assign Substitute</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="faculty-maintenance-tbody">
+                                    <!-- Injected dynamically via JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Submit Leave Request -->
+                    <div class="card-simple">
+                        <h3 style="margin-bottom: 1.25rem; font-family: 'Outfit', sans-serif;">Submit Leave Request</h3>
+                        <form id="leave-form">
+                            {% csrf_token %}
+                            <div class="form-group">
+                                <label for="leave-type">Leave Category</label>
+                                <select id="leave-type" class="form-control" required>
+                                    <option value="" disabled selected>Select Category</option>
+                                    <option value="Medical Sick Leave">Medical Sick Leave</option>
+                                    <option value="Family Occasion Leave">Family Occasion Leave</option>
+                                    <option value="Official Representation Leave">Official Representation Leave</option>
+                                </select>
+                            </div>
+                            <div class="grid-2" style="gap: 1rem; margin-bottom: 0;">
+                                <div class="form-group">
+                                    <label for="leave-start">Start Date</label>
+                                    <input type="date" id="leave-start" class="form-control" readonly style="background: #f1f5f9; cursor: not-allowed;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="leave-end">End Date</label>
+                                    <input type="date" id="leave-end" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="leave-desc">Detailed Reason</label>
+                                <textarea id="leave-desc" class="form-control" rows="4" placeholder="Provide detailed reason for absence (at least 100 letters compulsory)..." required></textarea>
+                                <div id="word-count-feedback" style="font-size: 0.8rem; margin-top: 0.35rem; color: #ef4444; font-weight: 600; display: flex; justify-content: space-between; transition: var(--transition);">
+                                    <span>Compulsory minimum 100 letters</span>
+                                    <span id="word-count-badge">0 / 100 letters</span>
+                                </div>
+                            </div>
+                            <!-- Management Approval Warning Note -->
+                            <div id="leave-note-warning" style="background: rgba(245, 158, 11, 0.05); border: 1.5px solid rgba(245, 158, 11, 0.25); border-radius: var(--radius-md); padding: 0.85rem 1.25rem; margin-bottom: 1.25rem; font-size: 0.825rem; color: #92400e; display: flex; align-items: flex-start; gap: 0.5rem; line-height: 1.45; transition: var(--transition);">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" style="width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                                <span><strong>Note:</strong> If you need to take leave more than 5 days, you must get the approval from the management manually and then provide MC with the letter of approval to the head.</span>
+                            </div>
+                            <button type="submit" class="btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                                Submit Request Form
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 6. Communication Tab -->
+            <div id="tab-communication" class="erp-tab-content">
+                <div class="erp-tab-header">
+                    <h2>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.923C4.034 16.59 3 14.417 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" /></svg>
+                        Faculty & Parents Communication
+                    </h2>
+                    <p>Read announcements circulars and directly communicate with your assigned class counselor.</p>
+                </div>
+                <div class="card-simple" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; font-family: 'Outfit', sans-serif;">Announcement Notice Board</h3>
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        {% if not has_postponement %}
+                        <div class="card-simple" style="border-top: 3px solid var(--text-muted); background: #f8fafc;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.75rem; background: rgba(100, 116, 139, 0.1); color: #64748b; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">
+                                    POSTPONEMENT
+                                </span>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">Today</span>
+                            </div>
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem; color: var(--secondary);">Annual Sports Meet Postponement Status</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5; font-style: italic;">No events as for now being postponed</p>
+                        </div>
+                        {% endif %}
+                        {% for notice in announcements %}
+                        <div class="card-simple" style="border-top: 3px solid {% if notice.category|upper == 'URGENT' %}var(--accent){% else %}var(--primary){% endif %};">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem;">
+                                <span style="font-size: 0.75rem; background: {% if notice.category|upper == 'URGENT' %}rgba(245,158,11,0.1){% else %}rgba(79,70,229,0.1){% endif %}; color: {% if notice.category|upper == 'URGENT' %}var(--accent){% else %}var(--primary){% endif %}; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700;">
+                                    {{ notice.category|upper }}
+                                </span>
+                                <span style="font-size: 0.75rem; color: var(--text-muted);">{{ notice.created_at|date:"F d, Y" }}</span>
+                            </div>
+                            <h4 style="font-size: 0.95rem; font-weight: 700; margin-bottom: 0.25rem;">{{ notice.title }}</h4>
+                            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.5;">{{ notice.content }}</p>
+                        </div>
+                        {% empty %}
+                        <p style="color: var(--text-muted); text-align: center; padding: 2rem;">
+                            No notice board postings available in the SQL database.
+                        </p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Spacer -->
+        <div style="height: 1.5rem;"></div>
+
+        <!-- Float Containers section (Achievements, Facilities, Preference) -->
+        <section class="features-section">
+            
+            <!-- Card 1: Achievements -->
+            <div class="float-card" onclick="selectFeatureCard('achievements')">
+                <div class="card-icon">
+                    <!-- Trophy Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5a3 3 0 00-3-3H7a3 3 0 00-3 3v.5m14 0V5a3 3 0 00-3-3h-2a3 3 0 00-3 3v.5m4 9.5a4 4 0 11-8 0v-3h8v3z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Achievements</h3>
+                    <p>Celebrating a legacy of academic excellence, national trophies, and athletic triumphs year after year.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        National Science Bowl Winners
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        98% Ivy League Enrollments
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 2: Facilities -->
+            <div class="float-card" onclick="selectFeatureCard('facilities')">
+                <div class="card-icon">
+                    <!-- Library Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Facilities</h3>
+                    <p>Modern campus infrastructure custom designed to cultivate intellectual curiosity and physical fitness.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Smart Multimedia Classrooms
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Advanced Robotic & Science Labs
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 3: Preference -->
+            <div class="float-card" onclick="selectFeatureCard('preferences')">
+                <div class="card-icon">
+                    <!-- Preferences/Gear Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Preference</h3>
+                    <p>Providing custom elective pathways and athletic programs adjusted to fit unique student potentials.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Flexible Elective Selection
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        25+ Extracurricular Clubs
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Card 4: Faculty Information -->
+            <div class="float-card" onclick="selectFeatureCard('faculty')">
+                <div class="card-icon">
+                    <!-- User Group / Faculty Icon -->
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3>Faculty Information</h3>
+                    <p>Meet our distinguished educators holding advanced degrees and guiding students across standard streams.</p>
+                </div>
+                <ul class="card-items">
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        12 Professional Educators
+                    </li>
+                    <li>
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" /></svg>
+                        Specialized Stream Academics
+                    </li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer Contact Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <div class="footer-logo-row">
+                    <img src="{% static 'erp/school_logo.png' %}" alt="Apex Horizon Academy" class="footer-logo">
+                    <h2>Apex Horizon Academy</h2>
+                </div>
+                <p>A premier global educational institute dedicated to scholastic rigor, character development, and experiential learning processes. Operating since 1998.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Portal Links</h4>
+                <ul>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'admissions\']').click()">Enrollment Registration</a></li>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'fees\']').click()">Pay Outstanding Invoices</a></li>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'academics\']').click()">Examination Timetables</a></li>
+                    <li><a href="javascript:void(0)" onclick="document.querySelector('[data-tab=\'attendance\']').click()">Register Leave Forms</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-contact">
+                <h4>School Contact Center</h4>
+                <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 1rem;">Click any channel below to open your phone's dialer and log a direct call:</p>
+                <div class="contact-channels">
+                    
+                    <!-- WhatsApp Call Direct Link (tel:) -->
+                    <a href="tel:+15559876543" class="contact-btn whatsapp" id="whatsapp-call-link">
+                        <div class="contact-icon">
+                            <!-- Phone/Call icon in green for WhatsApp call link -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.14-4.118-6.944-6.94l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <span class="contact-label">WhatsApp Helpline</span>
+                            <span class="contact-number">+1 (555) 987-6543</span>
+                        </div>
+                    </a>
+                    
+                    <!-- Telephone Call Direct Link (tel:) -->
+                    <a href="tel:+15551234567" class="contact-btn telephone" id="telephone-call-link">
+                        <div class="contact-icon">
+                            <!-- Landline Telephone/Call Icon -->
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-2.824-1.802-5.14-4.118-6.944-6.94l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                            </svg>
+                        </div>
+                        <div class="contact-details">
+                            <span class="contact-label">Office Telephone</span>
+                            <span class="contact-number">+1 (555) 123-4567</span>
+                        </div>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <span>&copy; 2026 Apex Horizon Academy. All Rights Reserved.</span>
+            <span>Accredited Secondary Educational Board</span>
+        </div>
+    </footer>
+
+    <!-- Custom Success/Information Notification Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal-card" id="modal-card">
+            <div class="modal-icon" id="modal-icon">
+                <!-- Checkmark Icon -->
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                </svg>
+            </div>
+            <h3 id="modal-title">Success Announcement</h3>
+            <div id="modal-body" style="width: 100%;">
+                <p>Your form submission has been processed successfully by the ERP database system.</p>
+            </div>
+            <button class="btn-primary" id="modal-close-btn" style="margin-top: 1rem; width: 100px; align-self: center;">Dismiss</button>
+        </div>
+    </div>
+
+    <!-- Hidden HTML Templates for Showcase Cards Details -->
+    <template id="achievements-tpl">
+        <div style="margin-bottom: 1rem;">
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem;">
+                Apex Horizon Academy maintains an illustrious legacy of scholastic excellence, sporting victory, and artistic development, cultivating a holistic learning ecosystem.
+            </p>
+        </div>
+        
+        <div class="achievements-grid">
+            <!-- 1. Academic Excellence -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/academic_excellence.png' %}" class="achievement-col-img" alt="Academic Excellence">
+                <div class="achievement-col-body">
+                    <h4>Academic Excellence</h4>
+                    <p>Our students consistently rank in the top percentiles in competitive examinations and AP credentials, securing admission into prestigious ivy-league universities.</p>
+                </div>
+            </div>
+
+            <!-- 2. National Trophies -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/national_trophies.png' %}" class="achievement-col-img" alt="National Trophies">
+                <div class="achievement-col-body">
+                    <h4>National Trophies</h4>
+                    <p>Our academic teams hold national championships in Science Bowl and Debate leagues, demonstrating stellar analytical and communicative expertise.</p>
+                </div>
+            </div>
+
+            <!-- 3. Athletic Triumphs -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/athletic_triumphs.png' %}" class="achievement-col-img" alt="Athletic Triumphs">
+                <div class="achievement-col-body">
+                    <h4>Athletic Triumphs</h4>
+                    <p>We celebrate gold medals in regional track relays and volleyball tournaments, integrating physical health into our developmental curriculum.</p>
+                </div>
+            </div>
+
+            <!-- 4. Artistic Triumphs -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/artistic_triumphs.png' %}" class="achievement-col-img" alt="Artistic Triumphs">
+                <div class="achievement-col-body">
+                    <h4>Artistic Triumphs</h4>
+                    <p>Our art exhibitions, music concerts, and drama plays celebrate the creative voice of our pupils, nurturing aesthetic expression and passion.</p>
+                </div>
+            </div>
+
+            <!-- 5. Global Model United Nations -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/model_un.png' %}" class="achievement-col-img" alt="Global Model UN">
+                <div class="achievement-col-body">
+                    <h4>Global Model UN</h4>
+                    <p>Apex Horizon Academy won the Outstanding Delegation award at the International MUN, proving our students' exceptional diplomatic skills.</p>
+                </div>
+            </div>
+
+            <!-- 6. Community & Social Impact -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/community_service.png' %}" class="achievement-col-img" alt="Community & Social Impact">
+                <div class="achievement-col-body">
+                    <h4>Community & Social Impact</h4>
+                    <p>Our students logged over 5,000 community service hours, leading clean-up campaigns and tutoring underprivileged children in regional centers.</p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="facilities-tpl">
+        <div style="margin-bottom: 1.5rem;">
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem;">
+                Modern campus infrastructure custom designed to cultivate intellectual curiosity and physical fitness. Explore our advanced academic and campus facilities.
+            </p>
+        </div>
+
+        <!-- Class Photo -->
+        <div class="modal-gallery-item">
+            <img src="{% static 'erp/classroom_facilities.png' %}" class="modal-gallery-img" alt="Modern Classrooms">
+            <div class="modal-gallery-info">
+                <h4>Modern Classrooms Layout</h4>
+                <p>Spacious, ergonomic learning environments designed for modern collaborative learning. Bright ventilation and temperature controls foster focus and scholastic comfort.</p>
+            </div>
+        </div>
+
+        <!-- Restroom Facilities -->
+        <div class="modal-gallery-item">
+            <img src="{% static 'erp/restroom_facilities.png' %}" class="modal-gallery-img" alt="Restroom Facilities">
+            <div class="modal-gallery-info">
+                <h4>Hygiene & Restroom Facilities</h4>
+                <p>Clean, high-standard restrooms equipped with automatic sensor taps, touchless soap dispensers, and regular sanitation logs ensuring safety and hygiene across the campus.</p>
+            </div>
+        </div>
+
+        <!-- Advanced Robotic & Science Labs -->
+        <div class="modal-gallery-item">
+            <img src="{% static 'erp/robotics_lab.png' %}" class="modal-gallery-img" alt="Robotics & Science Labs">
+            <div class="modal-gallery-info">
+                <h4>Advanced Robotic & Science Labs</h4>
+                <p>Equipped with modern electronic kits, logic analyzers, and computational tools. Our science labs allow pupils to translate complex physics theories into working robotic prototypes.</p>
+            </div>
+        </div>
+
+        <!-- Smart Multimedia Classrooms -->
+        <div class="modal-gallery-item">
+            <img src="{% static 'erp/smart_classroom.png' %}" class="modal-gallery-img" alt="Smart Multimedia Classrooms">
+            <div class="modal-gallery-info">
+                <h4>Smart Multimedia Classrooms</h4>
+                <p>Interactive screens, high-fidelity projector displays, and sound setups that bring theoretical models to life, enabling teachers to utilize premium digital education assets.</p>
+            </div>
+        </div>
+
+        <!-- Sports Section with Playground -->
+        <div style="border-top: 2px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem;">
+            <h4 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; color: var(--secondary); font-weight: 700; margin-bottom: 0.5rem;">Sports Programs & Playground</h4>
+            <div class="modal-gallery-item" style="border-bottom: none; margin-bottom: 0; padding-bottom: 0; margin-top: 1rem;">
+                <img src="{% static 'erp/playground.png' %}" class="modal-gallery-img" alt="Campus Playground">
+                <div class="modal-gallery-info" style="align-self: flex-start;">
+                    <p>Our expansive outdoor athletic playground features a professional synthetic running track and green grass soccer arena. We define and run structured development in several major sports categories:</p>
+                    
+                    <div class="sports-grid">
+                        <div class="sport-card">
+                            <h5>Soccer (Football)</h5>
+                            <p style="font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary);">Our students train on a professional-grade green turf soccer field. The curriculum focuses on coordination, physical stamina, and team spirit.</p>
+                        </div>
+                        <div class="sport-card">
+                            <h5>Basketball</h5>
+                            <p style="font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary);">Played on our double indoor varnished wooden courts. Training camps target dribbling, shooting accuracy, and interschool leagues.</p>
+                        </div>
+                        <div class="sport-card">
+                            <h5>Track & Field</h5>
+                            <p style="font-size: 0.8rem; line-height: 1.4; color: var(--text-secondary);">Conducted on our Olympic-standard running track. Students specialize in sprints, relay races, and field events like long jump.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="preferences-tpl">
+        <div style="margin-bottom: 1rem;">
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem;">
+                Providing custom elective pathways and athletic programs adjusted to fit unique student potentials. We customize education to unlock every pupil's maximum capability.
+            </p>
+        </div>
+
+        <div class="preferences-grid">
+            <!-- 1. Custom Elective Selection -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/elective_pathways.png' %}" class="achievement-col-img" alt="Custom Elective Pathways">
+                <div class="achievement-col-body">
+                    <h4>Flexible Elective Selection</h4>
+                    <p>Students select customized academic tracks in STEM, coding sciences, advanced literature, or creative art pathways to fit their unique potentials.</p>
+                </div>
+            </div>
+
+            <!-- 2. Athletic Programs -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/athletic_programs.png' %}" class="achievement-col-img" alt="Athletic Programs">
+                <div class="achievement-col-body">
+                    <h4>Athletic Programs</h4>
+                    <p>Professional athletic drills in soccer, basketball, swimming, and running. Programs are customized to cultivate endurance, strategy, and sportsmanship.</p>
+                </div>
+            </div>
+
+            <!-- 3. Extracurricular Clubs -->
+            <div class="achievement-col-card">
+                <img src="{% static 'erp/extracurricular_clubs.png' %}" class="achievement-col-img" alt="Extracurricular Clubs">
+                <div class="achievement-col-body">
+                    <h4>25+ Extracurricular Clubs</h4>
+                    <p>Over 25+ student-run clubs covering robotics, chess, theater, music ensembles, and charity circles, encouraging peer leadership.</p>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <template id="faculty-tpl">
+        <div style="margin-bottom: 1.5rem;">
+            <p style="color: var(--text-secondary); line-height: 1.6; font-size: 1.05rem;">
+                Meet the distinguished academic faculty of Apex Horizon Academy. Our teachers hold advanced degrees in their respective fields, guiding students with customized instruction derived from the class timetable.
+            </p>
+        </div>
+
+        <div class="faculty-grid">
+            <!-- 1. Mrs. Anandhi -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mrs. Anandhi">
+                <div class="faculty-card-content">
+                    <h4>Mrs. Anandhi</h4>
+                    <p class="faculty-degree">M.A., B.Ed. (Tamil Literature)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Tamil</span>
+                        <span class="faculty-badge-class">Grades 6-12 (All Streams)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Mrs. Sarah Jenkins -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mrs. Sarah Jenkins">
+                <div class="faculty-card-content">
+                    <h4>Mrs. Sarah Jenkins</h4>
+                    <p class="faculty-degree">M.A., M.Phil. (English Literature)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">English</span>
+                        <span class="faculty-badge-class">Grades 6-12 (All Streams)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Mr. Ramanujam -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mr. Ramanujam">
+                <div class="faculty-card-content">
+                    <h4>Mr. Ramanujam</h4>
+                    <p class="faculty-degree">M.Sc., B.Ed. (Mathematics)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Mathematics</span>
+                        <span class="faculty-badge-class">Grades 6-12 (Science Stream)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Dr. Albert Ross -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Dr. Albert Ross">
+                <div class="faculty-card-content">
+                    <h4>Dr. Albert Ross</h4>
+                    <p class="faculty-degree">Ph.D. (Physics)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Physics & Science</span>
+                        <span class="faculty-badge-class">Grades 6-10 (Sci), Grades 11-12 (Sci)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Prof. Dave Carter -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Prof. Dave Carter">
+                <div class="faculty-card-content">
+                    <h4>Prof. Dave Carter</h4>
+                    <p class="faculty-degree">M.A., Ph.D. (Economics)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Social Sci & Economics</span>
+                        <span class="faculty-badge-class">Grades 6-10 (Soc Sci), Grades 11-12 (Arts)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Dr. Radha Krishnan -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Dr. Radha Krishnan">
+                <div class="faculty-card-content">
+                    <h4>Dr. Radha Krishnan</h4>
+                    <p class="faculty-degree">Ph.D. (Chemistry)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Chemistry</span>
+                        <span class="faculty-badge-class">Grades 11-12 (Sci & Pure Sci)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Mr. Srinivasan -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mr. Srinivasan">
+                <div class="faculty-card-content">
+                    <h4>Mr. Srinivasan</h4>
+                    <p class="faculty-degree">M.C.A., M.Phil. (Computer Applications)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Computer Sci & Applications</span>
+                        <span class="faculty-badge-class">Grades 11-12 (Sci & Arts)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Dr. Venkatraman -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Dr. Venkatraman">
+                <div class="faculty-card-content">
+                    <h4>Dr. Venkatraman</h4>
+                    <p class="faculty-degree">Ph.D. (Botany)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Botany</span>
+                        <span class="faculty-badge-class">Grades 11-12 (Pure Science)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Dr. Shalini -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Dr. Shalini">
+                <div class="faculty-card-content">
+                    <h4>Dr. Shalini</h4>
+                    <p class="faculty-degree">Ph.D. (Zoology)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Zoology</span>
+                        <span class="faculty-badge-class">Grades 11-12 (Pure Science)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Mr. Gurumurthy -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mr. Gurumurthy">
+                <div class="faculty-card-content">
+                    <h4>Mr. Gurumurthy</h4>
+                    <p class="faculty-degree">M.Com., M.Phil. (Commerce)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Commerce</span>
+                        <span class="faculty-badge-class">Grades 11-12 (Arts Stream)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. Mrs. Lakshmi -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mrs. Lakshmi">
+                <div class="faculty-card-content">
+                    <h4>Mrs. Lakshmi</h4>
+                    <p class="faculty-degree">M.Com., B.Ed. (Accountancy)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">Accountancy</span>
+                        <span class="faculty-badge-class">Grades 11-12 (Arts Stream)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. Mr. K. Mani -->
+            <div class="faculty-card">
+                <img src="https://static0.howtogeekimages.com/wordpress/wp-content/uploads/2023/08/tiktok-no-profile-picture.png" class="faculty-profile-img" alt="Mr. K. Mani">
+                <div class="faculty-card-content">
+                    <h4>Mr. K. Mani</h4>
+                    <p class="faculty-degree">M.P.Ed. (Physical Education)</p>
+                    <div class="faculty-meta">
+                        <span class="faculty-badge-subject">PT (Physical Training)</span>
+                        <span class="faculty-badge-class">Grades 6-12 (All Streams)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Global Floating AI Chat Widget -->
+    <div id="ai-chat-widget" class="ai-chat-widget">
+        <!-- Chat Toggle Button -->
+        <button class="chat-widget-toggle" id="chat-widget-toggle" title="Open Portal AI Assistant">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 28px; height: 28px;">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.923C4.034 16.59 3 14.417 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z" />
+            </svg>
+        </button>
+
+        <!-- Chat Widget Window -->
+        <div class="chat-widget-box" id="chat-widget-box" style="display: none;">
+            <div class="chat-widget-header">
+                <div class="chat-widget-brand">
+                    <div class="chat-widget-avatar-container">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 20px; height: 20px; color: var(--primary);">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 21l8.982-5.025a9 9 0 10-8.982-15.072 9 9 0 00.813 14.904z" />
+                        </svg>
+                    </div>
+                    <div class="chat-widget-title-info">
+                        <h4>Portal AI Assistant</h4>
+                        <span class="status-indicator">Online</span>
+                    </div>
+                </div>
+                <button class="chat-widget-close" id="chat-widget-close-btn" title="Minimize Chat">&times;</button>
+            </div>
+
+            <!-- Chat Widget Messages Area -->
+            <div class="chat-widget-messages" id="widget-chat-messages">
+                <div class="chat-message-item assistant">
+                    <div class="chat-message-bubble">
+                        Hello! I am the Portal AI Assistant. Ask me anything about the application features, grades, fee dues, attendance check-ins, or lecture schedules, and I will query the database and guide you!
+                    </div>
+                    <span class="chat-message-time">Portal AI Assistant - 09:00 AM</span>
+                </div>
+            </div>
+
+            <!-- Chat Widget Input Form -->
+            <form class="chat-widget-form" id="widget-chat-form">
+                {% csrf_token %}
+                <input type="text" id="widget-chat-input" class="form-control" placeholder="Ask AI Assistant a question..." required autocomplete="off">
+                <button type="submit" class="btn-primary" title="Send Message">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" style="width: 16px; height: 16px;">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="{% static 'erp/app.js' %}"></script>
+</body>
+</html>
